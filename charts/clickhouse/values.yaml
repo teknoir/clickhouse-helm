@@ -28,6 +28,13 @@ config: |-
   <clickhouse>
       <allow_disk_based_merge>true</allow_disk_based_merge>
 
+      <!-- ClickHouse reads resources.limits.memory from the cgroup. Its default ratio (0.9)
+           sits on the platform's DevicePodHighMemoryUsage alert (> 90% of the limit for 15m),
+           so cap the server at 60% of the pod limit and keep the caches small. -->
+      <max_server_memory_usage_to_ram_ratio>0.6</max_server_memory_usage_to_ram_ratio>
+      <mark_cache_size>268435456</mark_cache_size>
+      <uncompressed_cache_size>134217728</uncompressed_cache_size>
+
       <prometheus>
           <endpoint>/metrics</endpoint>
           <port>9363</port>
@@ -46,42 +53,42 @@ config: |-
       <query_log replace="1">
         <database>system</database>
         <table>query_log</table>
-        <engine>Engine = MergeTree PARTITION BY event_date ORDER BY event_time TTL event_date + INTERVAL 7 day</engine>
+        <engine>Engine = MergeTree PARTITION BY event_date ORDER BY event_time TTL event_date + INTERVAL 1 day</engine>
         <flush_interval_milliseconds>7500</flush_interval_milliseconds>
       </query_log>
       
       <processors_profile_log replace="1">
         <database>system</database>
         <table>processors_profile_log</table>
-        <engine>Engine = MergeTree PARTITION BY event_date ORDER BY event_time TTL event_date + INTERVAL 7 day</engine>
+        <engine>Engine = MergeTree PARTITION BY event_date ORDER BY event_time TTL event_date + INTERVAL 1 day</engine>
         <flush_interval_milliseconds>7500</flush_interval_milliseconds>
       </processors_profile_log>
       
       <trace_log replace="1">
         <database>system</database>
         <table>trace_log</table>
-        <engine>Engine = MergeTree PARTITION BY event_date ORDER BY event_time TTL event_date + INTERVAL 7 day</engine>
+        <engine>Engine = MergeTree PARTITION BY event_date ORDER BY event_time TTL event_date + INTERVAL 1 day</engine>
         <flush_interval_milliseconds>7500</flush_interval_milliseconds>
       </trace_log>
       
       <part_log replace="1">
         <database>system</database>
         <table>part_log</table>
-        <engine>Engine = MergeTree PARTITION BY event_date ORDER BY event_time TTL event_date + INTERVAL 30 day</engine>
+        <engine>Engine = MergeTree PARTITION BY event_date ORDER BY event_time TTL event_date + INTERVAL 3 day</engine>
         <flush_interval_milliseconds>7500</flush_interval_milliseconds>
       </part_log>
       
       <asynchronous_metric_log replace="1">
         <database>system</database>
         <table>asynchronous_metric_log</table>
-        <engine>Engine = MergeTree PARTITION BY event_date ORDER BY event_time TTL event_date + INTERVAL 30 day</engine>
+        <engine>Engine = MergeTree PARTITION BY event_date ORDER BY event_time TTL event_date + INTERVAL 3 day</engine>
         <flush_interval_milliseconds>7500</flush_interval_milliseconds>
       </asynchronous_metric_log>
       
       <metric_log replace="1">
         <database>system</database>
         <table>metric_log</table>
-        <engine>Engine = MergeTree PARTITION BY event_date ORDER BY event_time TTL event_date + INTERVAL 30 day</engine>
+        <engine>Engine = MergeTree PARTITION BY event_date ORDER BY event_time TTL event_date + INTERVAL 3 day</engine>
         <flush_interval_milliseconds>7500</flush_interval_milliseconds>
       </metric_log>
 
@@ -91,8 +98,8 @@ user: |-
   <clickhouse>
       <profiles>
           <default>
-              <max_memory_usage>4000000000</max_memory_usage>
-              <max_memory_usage_for_user>4500000000</max_memory_usage_for_user>
+              <max_memory_usage>2000000000</max_memory_usage>
+              <max_memory_usage_for_user>2500000000</max_memory_usage_for_user>
           </default>
       </profiles>
   </clickhouse>
