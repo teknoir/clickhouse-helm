@@ -3,6 +3,16 @@ entries:
   clickhouse:
   - apiVersion: v2
     appVersion: 24.11.1-alpine
+    created: "2026-12-09T12:49:43.345038786Z"
+    description: A Helm chart for ClickhouseDB
+    digest: 3f384b4ad191321fdebc6625647be0632396999da4491a4cff2883024296ac05
+    name: clickhouse
+    type: application
+    urls:
+    - https://github.com/teknoir/clickhouse-helm/releases/download/clickhouse-0.2.3/clickhouse-0.2.3.tgz
+    version: 0.2.3
+  - apiVersion: v2
+    appVersion: 24.11.1-alpine
     created: "2026-11-30T11:57:10.606456316Z"
     description: A Helm chart for ClickhouseDB
     digest: 8af24cbc0b90e0b7fd5ed3bc5d3c2ef95140e009d94c39a7df515c0e7301136e
@@ -131,4 +141,4 @@ entries:
     urls:
     - https://github.com/teknoir/clickhouse-helm/releases/download/clickhouse-0.1.0/clickhouse-0.1.0.tgz
     version: 0.1.0
-generated: "2026-11-30T11:57:10.606536015Z"
+generated: "2026-12-09T12:49:43.345214196Z"
