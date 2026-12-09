@@ -50,47 +50,31 @@ config: |-
           <log_to_syslog>false</log_to_syslog>
       </logger>
 
+      <!-- System logs. Each enabled log flushes a new part every few seconds into a
+           day partition that keeps being re-merged; the wide ones (metric_log has hundreds
+           of columns) pushed the server into its memory cap on the robots. An edge device
+           keeps only query_log, flushed once a minute for one day. -->
       <query_log replace="1">
         <database>system</database>
         <table>query_log</table>
         <engine>Engine = MergeTree PARTITION BY event_date ORDER BY event_time TTL event_date + INTERVAL 1 day</engine>
-        <flush_interval_milliseconds>7500</flush_interval_milliseconds>
+        <flush_interval_milliseconds>60000</flush_interval_milliseconds>
       </query_log>
-      
-      <processors_profile_log replace="1">
-        <database>system</database>
-        <table>processors_profile_log</table>
-        <engine>Engine = MergeTree PARTITION BY event_date ORDER BY event_time TTL event_date + INTERVAL 1 day</engine>
-        <flush_interval_milliseconds>7500</flush_interval_milliseconds>
-      </processors_profile_log>
-      
-      <trace_log replace="1">
-        <database>system</database>
-        <table>trace_log</table>
-        <engine>Engine = MergeTree PARTITION BY event_date ORDER BY event_time TTL event_date + INTERVAL 1 day</engine>
-        <flush_interval_milliseconds>7500</flush_interval_milliseconds>
-      </trace_log>
-      
-      <part_log replace="1">
-        <database>system</database>
-        <table>part_log</table>
-        <engine>Engine = MergeTree PARTITION BY event_date ORDER BY event_time TTL event_date + INTERVAL 3 day</engine>
-        <flush_interval_milliseconds>7500</flush_interval_milliseconds>
-      </part_log>
-      
-      <asynchronous_metric_log replace="1">
-        <database>system</database>
-        <table>asynchronous_metric_log</table>
-        <engine>Engine = MergeTree PARTITION BY event_date ORDER BY event_time TTL event_date + INTERVAL 3 day</engine>
-        <flush_interval_milliseconds>7500</flush_interval_milliseconds>
-      </asynchronous_metric_log>
-      
-      <metric_log replace="1">
-        <database>system</database>
-        <table>metric_log</table>
-        <engine>Engine = MergeTree PARTITION BY event_date ORDER BY event_time TTL event_date + INTERVAL 3 day</engine>
-        <flush_interval_milliseconds>7500</flush_interval_milliseconds>
-      </metric_log>
+      <metric_log remove="1"/>
+      <asynchronous_metric_log remove="1"/>
+      <trace_log remove="1"/>
+      <processors_profile_log remove="1"/>
+      <part_log remove="1"/>
+      <query_thread_log remove="1"/>
+      <query_views_log remove="1"/>
+      <text_log remove="1"/>
+      <asynchronous_insert_log remove="1"/>
+      <opentelemetry_span_log remove="1"/>
+      <session_log remove="1"/>
+      <error_log remove="1"/>
+      <backup_log remove="1"/>
+      <blob_storage_log remove="1"/>
+      <s3queue_log remove="1"/>
 
   </clickhouse>
 
